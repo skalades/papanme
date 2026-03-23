@@ -1,0 +1,3 @@
+src/app/booking/page.tsx(210,19): error TS2353: Object literal may only specify known properties, and 'serviceName' does not exist in type '{ category: "barber" | "reflex" | null; serviceId: string | null; date: Date | null; time: string | null; }'.
+src/app/booking/page.tsx(221,17): error TS2353: Object literal may only specify known properties, and 'serviceName' does not exist in type '{ category: "barber" | "reflex" | null; serviceId: string | null; date: Date | null; time: string | null; name: string; phone: string; }'.
+src/app/login/page.tsx(28,19): error TS2339: Property 'error' does not exist on type 'never'.
