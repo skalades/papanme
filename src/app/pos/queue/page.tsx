@@ -337,20 +337,6 @@ function POSQueueContent() {
   );
 }
 
-export default function POSQueuePage() {
-  return (
-    <Suspense fallback={
-      <POSLayout>
-        <div className="h-[60vh] flex items-center justify-center">
-          <div className="w-8 h-8 border-4 border-gold-500 border-t-transparent rounded-full animate-spin" />
-        </div>
-      </POSLayout>
-    }>
-      <POSQueueContent />
-    </Suspense>
-  );
-}
-
   return (
     <POSLayout>
       <div className="flex h-[calc(100vh-80px)] overflow-hidden gap-6 p-6">
@@ -966,5 +952,19 @@ export default function POSQueuePage() {
         )}
       </AnimatePresence>
     </POSLayout>
+  );
+}
+
+export default function POSQueuePage() {
+  return (
+    <Suspense fallback={
+      <POSLayout>
+        <div className="h-[60vh] flex items-center justify-center">
+          <div className="w-8 h-8 border-4 border-gold-500 border-t-transparent rounded-full animate-spin" />
+        </div>
+      </POSLayout>
+    }>
+      <POSQueueContent />
+    </Suspense>
   );
 }
