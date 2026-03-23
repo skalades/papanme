@@ -70,8 +70,9 @@ interface Booking {
 }
 
 // --- Main Component ---
+import { Suspense } from "react";
 
-export default function POSQueuePage() {
+function POSQueueContent() {
   const router = useRouter();
   const [bookings, setBookings] = useState<Booking[]>([]);
   const [products, setProducts] = useState<Product[]>([]);
@@ -334,6 +335,21 @@ export default function POSQueuePage() {
       </div>
     </POSLayout>
   );
+}
+
+export default function POSQueuePage() {
+  return (
+    <Suspense fallback={
+      <POSLayout>
+        <div className="h-[60vh] flex items-center justify-center">
+          <div className="w-8 h-8 border-4 border-gold-500 border-t-transparent rounded-full animate-spin" />
+        </div>
+      </POSLayout>
+    }>
+      <POSQueueContent />
+    </Suspense>
+  );
+}
 
   return (
     <POSLayout>
