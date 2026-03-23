@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { MessageCircle, MapPin, Clock, Phone, ChevronRight } from "lucide-react";
+import { BottomNav } from "@/components/BottomNav";
 
 const services = {
   barber: [
@@ -37,15 +38,17 @@ const services = {
 export default function Home() {
   return (
     <div className="min-h-screen bg-zinc-50 dark:bg-black text-zinc-900 dark:text-white font-sans selection:bg-gold-500 selection:text-black scroll-smooth">
-      {/* WhatsApp Floating Button */}
+      {/* WhatsApp Floating Button (Desktop Only) */}
       <Link 
         href="https://wa.me/628XXXXXXXXXX" 
         target="_blank"
-        className="fixed bottom-8 right-8 z-[100] bg-[#25D366] p-4 rounded-full shadow-2xl hover:scale-110 transition-transform flex items-center gap-2 group"
+        className="hidden md:flex fixed bottom-8 right-8 z-[100] bg-[#25D366] p-4 rounded-full shadow-2xl hover:scale-110 transition-transform items-center gap-2 group"
       >
-        <span className="max-w-0 overflow-hidden group-hover:max-w-xs transition-all duration-500 font-bold whitespace-nowrap">Chat Kami</span>
-        <MessageCircle size={28} />
+        <span className="max-w-0 overflow-hidden group-hover:max-w-xs transition-all duration-500 font-bold whitespace-nowrap text-white">Chat Kami</span>
+        <MessageCircle size={28} className="text-white" />
       </Link>
+
+      <BottomNav />
 
       <nav className="fixed top-0 w-full z-50 bg-zinc-50 dark:bg-black/80 backdrop-blur-md border-b border-zinc-200 dark:border-white/10 uppercase tracking-[0.2em] text-xs font-inter">
         <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
