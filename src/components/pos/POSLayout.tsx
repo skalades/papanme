@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, Suspense } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { LayoutDashboard, Users, ClipboardList, Package, Settings, LogOut, Menu, X, Wallet, Power } from "lucide-react";
 import Link from "next/link";
@@ -111,7 +111,9 @@ export default function POSLayout({ children }: { children: React.ReactNode }) {
 
       {/* Bottom Navigation Bar */}
       <nav className="fixed bottom-6 left-1/2 -translate-x-1/2 bg-white/90 dark:bg-zinc-900/90 backdrop-blur-xl border border-zinc-200 dark:border-white/10 px-4 py-3 z-50 flex items-center gap-2 h-20 rounded-3xl shadow-[0_20px_50px_rgba(0,0,0,0.2)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.5)] w-[calc(100%-2rem)] max-w-lg">
-        <NavigationItems pathname={pathname} />
+        <Suspense fallback={<div className="flex-1" />}>
+          <NavigationItems pathname={pathname} />
+        </Suspense>
         
         {/* Mobile Toggle Shift (if needed) */}
         {activeShift && (
