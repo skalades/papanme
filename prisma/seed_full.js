@@ -2,10 +2,19 @@ const mysql = require('mysql2/promise');
 require('dotenv').config();
 
 const dbUrl = process.env.DATABASE_URL;
-const urlParts = dbUrl.match(/mysql:\/\/([^:]+):?([^@]*)@([^:]+):?(\d*)\/(.+)/);
+if (!dbUrl) {
+  console.error("DATABASE_URL is not defined in .env");
+  process.exit(1);
+}
+
+// Simple parsing that handles most MySQL URLs
+const url = new URL(dbUrl.replace("mysql://", "http://")); // URL parser works better with http protocol
 const config = {
-  user: urlParts[1],
-  password: urlParts[2], host: urlParts[3], port: urlParts[4] || 3306, database: urlParts[5]
+  user: url.username,
+  password: url.password,
+  host: url.hostname,
+  port: url.port || 3306,
+  database: url.pathname.replace("/", "")
 };
 
 async function seed() {
