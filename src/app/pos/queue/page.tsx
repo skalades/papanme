@@ -335,7 +335,6 @@ function POSQueueContent() {
       </div>
     </POSLayout>
   );
-}
 
   return (
     <POSLayout>
